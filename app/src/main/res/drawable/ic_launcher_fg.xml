@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The site's icon (app/icon-512.png): three lines of text and an unread dot, in the same 512 grid, which keeps it inside
+     the adaptive icon's safe zone. Its own teal (#1F4E5F), unlike the other Keel apps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+  <path android:fillColor="#F7F6F2" android:pathData="M150,153 L362,153 A17,17 0 0,1 362,187 L150,187 A17,17 0 0,1 150,153 Z"/>
+  <path android:fillColor="#F7F6F2" android:pathData="M150,239 L362,239 A17,17 0 0,1 362,273 L150,273 A17,17 0 0,1 150,239 Z"/>
+  <path android:fillColor="#F7F6F2" android:pathData="M150,325 L282,325 A17,17 0 0,1 282,359 L150,359 A17,17 0 0,1 150,325 Z"/>
+  <path android:fillColor="#E3B04F" android:pathData="M352,342 m-26,0 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0"/>
+</vector>

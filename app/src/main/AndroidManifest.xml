@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Self-update: installs newer builds of this same app, signed with the same key, from reader.arizerner.com. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <queries>
+        <!-- openInBrowser: find the phone's browsers so Google sign-in opens there, not back in this app -->
+        <intent><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" /></intent>
+    </queries>
+    <application
+        android:label="Reader"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.Reader"
+        android:allowBackup="false">
+        <!-- No uiMode in configChanges: a dark-mode switch recreates the activity, which restores the WebView's state. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- reader.arizerner.com links open in the app (not verified, so the browser stays the default for them) -->
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="reader.arizerner.com" />
+            </intent-filter>
+            <!-- The Google sign-in hand-off from Chrome: a package-pinned intent:// on our own scheme (as in Tasks). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.arizerner.reader" android:host="app-signin" />
+            </intent-filter>
+        </activity>
+        <!-- Share a link from any app: saved to Read Later, then straight back to the app it came from. -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:label="Read Later"
+            android:theme="@style/Theme.Reader"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".Updater$Result" android:exported="false" />
+    </application>
+</manifest>

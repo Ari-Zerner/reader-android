@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The site's own colours (style.css). Light system setting; values-night/ has the dark twin, so the site follows
+         the system dark mode. -->
+    <color name="bg">#F7F6F2</color>
+    <color name="accent">#1F4E5F</color>
+    <color name="icon_bg">#1F4E5F</color>
+    <style name="Theme.Reader" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+</resources>

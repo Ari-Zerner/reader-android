@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark system setting: a dark (non-light) theme makes the WebView report prefers-color-scheme: dark to the site. -->
+    <color name="bg">#151614</color>
+    <color name="accent">#7FB8C9</color>
+    <style name="Theme.Reader" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+</resources>
