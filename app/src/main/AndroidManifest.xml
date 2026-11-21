@@ -38,11 +38,11 @@
                 <data android:scheme="com.arizerner.reader" android:host="app-signin" />
             </intent-filter>
         </activity>
-        <!-- Share a link from any app: saved to Read Later, then straight back to the app it came from. -->
+        <!-- Share a link from any app: added to Reader, then straight back to the app it came from. -->
         <activity
             android:name=".ShareActivity"
             android:exported="true"
-            android:label="Read Later"
+            android:label="Reader"
             android:theme="@style/Theme.Reader"
             android:taskAffinity=""
             android:excludeFromRecents="true"

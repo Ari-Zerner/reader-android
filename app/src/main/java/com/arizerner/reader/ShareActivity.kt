@@ -14,9 +14,9 @@ import androidx.activity.ComponentActivity
 
 /**
  * Android's Share menu → Reader (Ari, keel-chat #reader 3962). Loads the site's share target (/?url=…&text=…&title=…, the
- * same one the manifest's share_target uses), so the page's own takeShare() saves it. The page reports back through
- * window.ReaderAndroid; this screen shows "Saved to Read Later" for a moment and closes, so Ari is back in the app the link
- * was shared from. Its own task (taskAffinity="", noHistory, not in Recents), so Back or closing never lands in Reader.
+ * same one the manifest's share_target uses), so the page's own takeShare() saves it wherever the server puts shared links
+ * (since 63eed8a, the feed's "Added by you" source). The page reports back through window.ReaderAndroid; this screen shows
+ * the page's message ("Added to your feed") for a moment and closes, so Ari is back in the app the link was shared from. Its own task (taskAffinity="", noHistory, not in Recents), so Back or closing never lands in Reader.
  */
 class ShareActivity : ComponentActivity() {
     private lateinit var web: WebView
