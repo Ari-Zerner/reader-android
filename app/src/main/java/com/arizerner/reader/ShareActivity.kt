@@ -72,6 +72,13 @@ class ShareActivity : ComponentActivity() {
             main.post { if (fromOurSite()) finishWith(message.take(120), if (ok) 900 else 2500) }
         }
 
+        /** The page is asking Ari something (e.g. "Follow this site?" and its folder): keep the screen up instead of
+         *  timing out; shareDone still closes it once Ari answers. */
+        @JavascriptInterface
+        fun waitForAnswer() {
+            main.post { if (fromOurSite() && !done) main.removeCallbacksAndMessages(null) }
+        }
+
         /** Not signed in to the app yet: open Reader to sign in (the share itself is dropped; Ari shares again). */
         @JavascriptInterface
         fun signedOut() {
