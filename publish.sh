@@ -2,6 +2,7 @@
 # Sign the latest successful CI build (or RUN) and publish it for the app's self-update: Reader.apk and latest.json in
 # /opt/reader-web/android, which server.py serves at https://reader.arizerner.com/android/ (exactly those two names).
 # Installed apps pick it up next time they're opened and install it when Reader goes to the background.
+# Also publishes it to the Keel app store with app-download.
 # Refuses a versionCode (the CI run number) not above the live one. Usage: publish.sh [RUN_ID]
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -17,4 +18,8 @@ install -m 644 "$APK" "$D/Reader.apk.new" && mv -f "$D/Reader.apk.new" "$D/Reade
 printf '{"versionCode": %s, "versionName": "0.1.%s", "url": "https://reader.arizerner.com/android/Reader.apk"}\n' "$N" "$N" > "$D/latest.json.new"
 chmod 644 "$D/latest.json.new" && mv -f "$D/latest.json.new" "$D/latest.json"
 curl -fsS https://reader.arizerner.com/android/Reader.apk | cmp - "$APK"
+# Also list it in the Keel app store (download.arizerner.com/reader/android/), which installs and updates it silently.
+S=$(mktemp -d); trap 'rm -rf "$S"' EXIT; cp "$APK" "$S/Reader-0.1.$N.apk"
+printf '{"versionCode": %s, "versionName": "0.1.%s", "url": "https://download.arizerner.com/reader/android/Reader-0.1.%s.apk"}\n' "$N" "$N" "$N" > "$S/latest.json"
+app-download publish reader --apk "$S/Reader-0.1.$N.apk" --latest "$S/latest.json" --from reader
 echo "$(date -u +%FT%TZ) published Android 0.1.$N (run $R)" | tee -a /var/log/reader-deploy.log
