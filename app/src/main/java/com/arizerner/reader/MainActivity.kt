@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -49,6 +50,9 @@ class MainActivity : ComponentActivity() {
                 return true
             }
         }
+        // The page's Share button opens Android's share sheet (Ari, #reader 7851: "The share button should open the share
+        // dialog rather than copy the link"); a WebView has no navigator.share. Only our own page may call it.
+        web.addJavascriptInterface(ShareBridge(), "ReaderAndroid")
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (web.canGoBack()) web.goBack()
@@ -71,6 +75,20 @@ class MainActivity : ComponentActivity() {
     override fun onPause() { web.onPause(); CookieManager.getInstance().flush(); super.onPause() }   // ShareActivity reads the same session
     override fun onStop() { super.onStop(); Updater.installIfReady(this) }
     override fun onDestroy() { web.destroy(); super.onDestroy() }
+
+    inner class ShareBridge {
+        @JavascriptInterface
+        fun share(title: String?, url: String?) {
+            runOnUiThread {
+                val page = web.url?.let(Uri::parse)
+                val link = url?.takeIf { it.startsWith("https://") || it.startsWith("http://") }
+                if (page == null || !Web.ours(page) || link == null) return@runOnUiThread
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+                if (!title.isNullOrBlank()) send.putExtra(Intent.EXTRA_SUBJECT, title.take(300)).putExtra(Intent.EXTRA_TITLE, title.take(300))
+                startActivity(Intent.createChooser(send, null))
+            }
+        }
+    }
 
     /** Where a VIEW intent should land: the sign-in hand-off, or a reader.arizerner.com link. */
     private fun urlFor(i: Intent?): String? {
