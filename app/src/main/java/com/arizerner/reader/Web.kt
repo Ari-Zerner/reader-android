@@ -21,7 +21,6 @@ object Web {
     fun ours(u: Uri) = u.scheme == "https" && u.host == HOST
 
     /** A WebView filling the activity, padded clear of the status bar, navigation and keyboard, in the system's mode. */
-    @SuppressLint("SetJavaScriptEnabled")
     fun create(a: Activity): WebView {
         val web = WebView(a)
         val night = (a.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
@@ -34,13 +33,16 @@ object Web {
             v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
             WindowInsetsCompat.CONSUMED
         }
-        with(web.settings) {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            textZoom = 100   // the page's own sizes, as in Chrome
-            userAgentString = "$userAgentString ReaderAndroid"
-        }
+        configure(web)
         return web
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    fun configure(web: WebView) = with(web.settings) {
+        javaScriptEnabled = true
+        domStorageEnabled = true
+        textZoom = 100   // the page's own sizes, as in Chrome
+        userAgentString = "$userAgentString ReaderAndroid"
     }
 
     /** Open in the phone's browser even for our own host (this app's link filter would otherwise route it back here). */
